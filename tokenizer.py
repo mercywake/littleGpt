@@ -1,4 +1,4 @@
-from torch.distributed.algorithms import join
+# from torch.distributed.algorithms import join
 
 text = "hello gpt"
 # chars dic
@@ -11,9 +11,9 @@ stoi = {ch: i for i, ch in enumerate(chars)}
 print("int:", stoi)
 
 # the next two lines used for test
-#join(stoi,<UNK>)
-#print(stoi.get(t))
+stoi[""] = '<UNK>'
 
+print(stoi.get('1'))
 # int -> chars
 itos = {i: ch for ch, i in stoi.items()}
 print('chars:', itos)
