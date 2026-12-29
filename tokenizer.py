@@ -1,3 +1,5 @@
+from torch.distributed.algorithms import join
+
 text = "hello gpt"
 # chars dic
 chars = sorted(set(text))
@@ -7,6 +9,10 @@ print("chars:",chars)
 stoi = {ch: i for i, ch in enumerate(chars)}
 
 print("int:", stoi)
+
+# the next two lines used for test
+#join(stoi,<UNK>)
+#print(stoi.get(t))
 
 # int -> chars
 itos = {i: ch for ch, i in stoi.items()}
