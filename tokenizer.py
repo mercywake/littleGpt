@@ -1,26 +1,27 @@
 text = "hello gpt"
 # chars dic
 chars = sorted(set(text))
-print(chars)
+print("chars:",chars)
 
 # chars -> int
 stoi = {ch: i for i, ch in enumerate(chars)}
 
-print("int", stoi)
+print("int:", stoi)
 
 # int -> chars
 itos = {i: ch for ch, i in stoi.items()}
-print('int', itos)
+print('chars:', itos)
 
 # encode
 encode = lambda s: [stoi[ch] for ch in s]
 
-print("encoded:",encode)
+tokens = encode(text)
+print("encoded:",tokens)
 
 # decode
 decode = lambda ids: "".join(itos[i] for i in ids)
 
-print("decoded",decode)
+print("decoded:",decode(tokens))
 
 #token
 tokens = encode(text)
